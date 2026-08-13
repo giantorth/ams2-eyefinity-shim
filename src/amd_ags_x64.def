@@ -1,0 +1,22 @@
+LIBRARY amd_ags_x64.dll
+EXPORTS
+; Implemented locally - this is the whole point of the shim.
+agsGetEyefinityConfigInfo
+
+; Everything AMS2.exe / AMS2AVX.exe imports is forwarded, unchanged, to a copy
+; of Wine's builtin amd_ags_x64.dll installed alongside as ams2_ags_real.dll.
+; PE forwarders keep the original signatures, so no ABI knowledge is needed here.
+agsInit = ams2_ags_real.agsInit
+agsDeInit = ams2_ags_real.agsDeInit
+agsGetCrossfireGPUCount = ams2_ags_real.agsGetCrossfireGPUCount
+agsDriverExtensionsDX11_Init = ams2_ags_real.agsDriverExtensionsDX11_Init
+agsDriverExtensionsDX11_DeInit = ams2_ags_real.agsDriverExtensionsDX11_DeInit
+agsDriverExtensionsDX11_IASetPrimitiveTopology = ams2_ags_real.agsDriverExtensionsDX11_IASetPrimitiveTopology
+agsDriverExtensionsDX11_SetDepthBounds = ams2_ags_real.agsDriverExtensionsDX11_SetDepthBounds
+agsDriverExtensionsDX11_CreateBuffer = ams2_ags_real.agsDriverExtensionsDX11_CreateBuffer
+agsDriverExtensionsDX11_CreateTexture1D = ams2_ags_real.agsDriverExtensionsDX11_CreateTexture1D
+agsDriverExtensionsDX11_CreateTexture2D = ams2_ags_real.agsDriverExtensionsDX11_CreateTexture2D
+agsDriverExtensionsDX11_CreateTexture3D = ams2_ags_real.agsDriverExtensionsDX11_CreateTexture3D
+agsDriverExtensionsDX11_NotifyResourceBeginAllAccess = ams2_ags_real.agsDriverExtensionsDX11_NotifyResourceBeginAllAccess
+agsDriverExtensionsDX11_NotifyResourceEndAllAccess = ams2_ags_real.agsDriverExtensionsDX11_NotifyResourceEndAllAccess
+agsDriverExtensionsDX11_NotifyResourceEndWrites = ams2_ags_real.agsDriverExtensionsDX11_NotifyResourceEndWrites
